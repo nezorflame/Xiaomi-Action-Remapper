@@ -1,13 +1,11 @@
-> [!IMPORTANT]
-> **This project is archived and no longer maintained.** Development has moved to [Magic Rear](https://rear.896.ro/en/).
->
-> [Download the Magic Rear APK](https://store.896.ro/dl/dev.kb896.aiusage?from=rear.896.ro) · [View source on GitLab](https://gitlab.com/896kb/ai-usage-companion)
+> [!NOTE]
+> Fork of [migwynkriid13/Xiaomi-AI-Button-Remapper](https://github.com/migwynkriid13/Xiaomi-AI-Button-Remapper), which is archived. Renamed and maintained here since December 2026.
 
 <p align="center">
   <img src="app/src/main/res/drawable-nodpi/button_hero.webp" width="100%" alt="Close-up of a phone's physical side button">
 </p>
 
-<h1 align="center">Xiaomi AI Button Remapper</h1>
+<h1 align="center">Xiaomi Action Remapper</h1>
 
 <p align="center">
   Customize the back screen on Xiaomi 17 and 18 Pro phones and remap the physical AI button on Xiaomi 18 Pro phones.
@@ -16,14 +14,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/migwynkriid13/Xiaomi-AI-Button-Remapper/releases/latest">
-    <img src="https://img.shields.io/github/v/release/migwynkriid13/Xiaomi-AI-Button-Remapper?label=release&amp;color=9A3F29" alt="Latest release">
+  <a href="https://github.com/nezorflame/Xiaomi-Action-Remapper/releases/latest">
+    <img src="https://img.shields.io/github/v/release/nezorflame/Xiaomi-Action-Remapper?label=release&amp;color=9A3F29" alt="Latest release">
   </a>
-  <a href="https://github.com/migwynkriid13/Xiaomi-AI-Button-Remapper/releases">
-    <img src="https://img.shields.io/github/downloads/migwynkriid13/Xiaomi-AI-Button-Remapper/total?label=total%20downloads&amp;color=9A3F29" alt="Total GitHub release downloads">
+  <a href="https://github.com/nezorflame/Xiaomi-Action-Remapper/releases">
+    <img src="https://img.shields.io/github/downloads/nezorflame/Xiaomi-Action-Remapper/total?label=total%20downloads&amp;color=9A3F29" alt="Total GitHub release downloads">
   </a>
-  <a href="https://github.com/migwynkriid13/Xiaomi-AI-Button-Remapper/actions/workflows/android.yml">
-    <img src="https://github.com/migwynkriid13/Xiaomi-AI-Button-Remapper/actions/workflows/android.yml/badge.svg?branch=main" alt="APK build and verification status">
+  <a href="https://github.com/nezorflame/Xiaomi-Action-Remapper/actions/workflows/android.yml">
+    <img src="https://github.com/nezorflame/Xiaomi-Action-Remapper/actions/workflows/android.yml/badge.svg?branch=main" alt="APK build and verification status">
   </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/license-GPLv3-4F3A31" alt="GPLv3 license">
@@ -31,9 +29,9 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/migwynkriid13/Xiaomi-AI-Button-Remapper/releases/latest/download/Xiaomi-AI-Button-Remapper.apk">Download signed APK</a></strong>
+  <strong><a href="https://github.com/nezorflame/Xiaomi-Action-Remapper/releases/latest/download/Xiaomi-Action-Remapper.apk">Download signed APK</a></strong>
   · <a href="#get-started">Get started</a>
-  · <a href="https://github.com/migwynkriid13/Xiaomi-AI-Button-Remapper/releases">Release notes</a>
+  · <a href="https://github.com/nezorflame/Xiaomi-Action-Remapper/releases">Release notes</a>
 </p>
 
 ## Inside the app
@@ -82,7 +80,7 @@ The rear display work is adapted from [Mi Back Screen](https://github.com/totall
 
 ## Get started
 
-1. Install the [latest signed APK](https://github.com/migwynkriid13/Xiaomi-AI-Button-Remapper/releases/latest/download/Xiaomi-AI-Button-Remapper.apk).
+1. Install the [latest signed APK](https://github.com/nezorflame/Xiaomi-Action-Remapper/releases/latest/download/Xiaomi-Action-Remapper.apk).
 2. Install Shizuku and start it through wireless debugging. [Shizuku setup guide](https://shizuku.rikka.app/guide/setup/#start-via-wireless-debugging)
 3. On a supported model, open **Back screen** and grant Shizuku access when prompted. Choose a background, then turn on the overlays you want. **Display timing and setup** contains the schedule and wake settings.
 4. On Xiaomi 18 Pro or 18 Pro Max, open **Button** and grant access if prompted. Press and release the AI button when the button test starts. **DOWN** and **UP** confirm the app can read it. You can also tap **Test button**. Choose a gesture action and turn on **Remap button**. [Setup screen](docs/screenshots/setup-light.png)
@@ -103,6 +101,6 @@ The app collects no analytics or telemetry. It checks GitHub Releases for update
 
 ## Project links
 
-- **Troubleshooting.** Open **Settings → Enable diagnostics** to see button detection and session status. If you report a problem, include your phone model, HyperOS version, and button test result. [GitHub Issues](https://github.com/migwynkriid13/Xiaomi-AI-Button-Remapper/issues)
+- **Troubleshooting.** Open **Settings → Enable diagnostics** to see button detection and session status. If you report a problem, include your phone model, HyperOS version, and button test result. [GitHub Issues](https://github.com/nezorflame/Xiaomi-Action-Remapper/issues)
 - **Development.** Find the build requirements and test procedures in the project documentation. [Build workflow](.github/workflows/android.yml) · [Device testing](docs/device-testing.md) · [Emulator testing](docs/emulator-testing.md) · [Verification record](docs/verification.md)
 - **License.** The project is open source under the GNU General Public License v3. [License](LICENSE) · [Third-party notices](THIRD_PARTY.md)

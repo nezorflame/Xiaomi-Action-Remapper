@@ -12,5 +12,7 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Xiaomi AI Button Remapper"
+
+rootProject.name = "Xiaomi Action Remapper"
+
 include(":app")

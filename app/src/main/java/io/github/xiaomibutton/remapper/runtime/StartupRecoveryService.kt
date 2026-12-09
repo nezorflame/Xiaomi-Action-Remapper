@@ -84,15 +84,16 @@ class StartupRecoveryService : Service() {
         val open = packageManager.getLaunchIntentForPackage(packageName)?.let {
             PendingIntent.getActivity(this, 8, it, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         }
-        val notification = Notification.Builder(this, CHANNEL)
-            .setSmallIcon(R.drawable.ic_button_mono)
-            .setContentTitle("Xiaomi AI Button Remapper")
-            .setContentText(detail)
-            .setContentIntent(open)
-            .setOnlyAlertOnce(true)
-            .setOngoing(true)
-            .setShowWhen(false)
-            .build()
+        val notification =
+            Notification.Builder(this, CHANNEL)
+                .setSmallIcon(R.drawable.ic_button_mono)
+                .setContentTitle("Xiaomi Action Remapper")
+                .setContentText(detail)
+                .setContentIntent(open)
+                .setOnlyAlertOnce(true)
+                .setOngoing(true)
+                .setShowWhen(false)
+                .build()
         if (Build.VERSION.SDK_INT >= 34) startForeground(ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
         else startForeground(ID, notification)
     }

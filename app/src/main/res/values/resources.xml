@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Xiaomi AI Button Remapper</string>
+    <string name="app_name">Xiaomi Action Remapper</string>
     <color name="icon_background">#38211A</color>
     <style name="Theme.Remapper" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:fontFamily">sans</item>

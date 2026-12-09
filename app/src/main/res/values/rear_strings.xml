@@ -23,7 +23,7 @@
     <string name="rear_diagnostics">Diagnostics</string>
     <string name="rear_setup_help">Setup help</string>
     <string name="rear_about_title">About</string>
-    <string name="rear_about">Xiaomi AI Button Remapper %1$s</string>
+    <string name="rear_about">Xiaomi Action Remapper %1$s</string>
     <string name="rear_about_message">Personalize the Xiaomi back screen with your own images, GIFs, clock, charging effects and notification previews. Quick Switch can move the app you are using to the rear display, and a swipe can open Xiaomi Camera there.\n\nWallpaper files and notification previews stay on your phone.</string>
     <string name="rear_close">Close</string>
     <string name="rear_copy">Copy</string>
@@ -55,14 +55,14 @@
     <string name="rear_shizuku_ready">Connected</string>
     <string name="rear_shizuku_not_running">Not running. Start it with wireless debugging or from your computer, then come back.</string>
     <string name="rear_shizuku_not_allowed">Running, but this app isn\'t allowed yet.</string>
-    <string name="rear_shizuku_blocked">Running, but it won\'t ask again for this app. Open Shizuku, go to Authorized apps and allow Xiaomi AI Button Remapper.</string>
+    <string name="rear_shizuku_blocked">Running, but it won\'t ask again for this app. Open Shizuku, go to Authorized apps and allow Xiaomi Action Remapper.</string>
     <string name="rear_shizuku_not_installed">Not installed. Get the free Shizuku app, start it, then come back.</string>
     <string name="rear_shizuku_banner_not_running">Shizuku isn\'t running</string>
     <string name="rear_shizuku_banner_not_running_text">The back screen needs Shizuku to use the back screen. Start it with wireless debugging or from your computer, then come back.</string>
     <string name="rear_shizuku_banner_not_allowed">Allow Shizuku access</string>
-    <string name="rear_shizuku_banner_not_allowed_text">Shizuku is running, but Xiaomi AI Button Remapper isn\'t allowed to use it yet.</string>
+    <string name="rear_shizuku_banner_not_allowed_text">Shizuku is running, but Xiaomi Action Remapper isn\'t allowed to use it yet.</string>
     <string name="rear_shizuku_banner_blocked">Allow in Shizuku</string>
-    <string name="rear_shizuku_banner_blocked_text">Shizuku won\'t ask again for Xiaomi AI Button Remapper. Open Shizuku, go to Authorized apps and allow Xiaomi AI Button Remapper.</string>
+    <string name="rear_shizuku_banner_blocked_text">Shizuku won\'t ask again for Xiaomi Action Remapper. Open Shizuku, go to Authorized apps and allow Xiaomi Action Remapper.</string>
     <string name="rear_shizuku_banner_not_installed">Shizuku isn\'t installed</string>
     <string name="rear_shizuku_banner_not_installed_text">The back screen needs the free Shizuku app to use the back screen. Get it, start it, then come back.</string>
     <string name="rear_allow_access">Allow access</string>
@@ -94,7 +94,7 @@
     <!-- Diagnostics. -->
     <string name="rear_diag_on">on</string>
     <string name="rear_diag_off">off</string>
-    <string name="rear_diag_version">Xiaomi AI Button Remapper %1$s (%2$d)</string>
+    <string name="rear_diag_version">Xiaomi Action Remapper %1$s (%2$d)</string>
     <string name="rear_diag_shizuku">Shizuku: %1$s</string>
     <string name="rear_diag_owner">Back screen: %1$s</string>
     <string name="rear_diag_rear_state">Back screen display: %1$s</string>

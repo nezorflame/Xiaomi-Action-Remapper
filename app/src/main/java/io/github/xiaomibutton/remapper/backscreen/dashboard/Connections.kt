@@ -101,7 +101,7 @@ private fun requestJson(url: String, token: String?, post: JSONObject?): Any {
         connection.connectTimeout = 6000
         connection.readTimeout = 7000
         connection.instanceFollowRedirects = false
-        connection.setRequestProperty("User-Agent", "Xiaomi-AI-Button-Remapper/1")
+        connection.setRequestProperty("User-Agent", "Xiaomi-Action-Remapper/1")
         token?.let { connection.setRequestProperty("Authorization", "Bearer $it") }
         if (post != null) {
             connection.requestMethod = "POST"

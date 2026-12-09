@@ -23,10 +23,10 @@ import androidx.annotation.RequiresApi
 import io.github.xiaomibutton.remapper.runtime.ButtonAccessibilityService
 import io.github.xiaomibutton.remapper.runtime.UiActions
 import java.text.BreakIterator
+import kotlin.coroutines.resume
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withTimeoutOrNull
-import kotlin.coroutines.resume
 
 internal object InteractionActions {
     private const val INPUT = "Input and gestures"
@@ -123,7 +123,10 @@ internal object InteractionActions {
             ime.showInputMethodPicker()
             return "Android keyboard picker requested"
         }
-        val service = checkNotNull(ButtonAccessibilityService.connected) { "Enable Xiaomi AI Button Remapper in Accessibility settings" }
+        val service =
+            checkNotNull(ButtonAccessibilityService.connected) {
+                "Enable Xiaomi Action Remapper in Accessibility settings"
+            }
         return when (id) {
             "input.tap", "input.swipe", "input.pinch" -> gesture(service, id, value)
             "keyboard.show", "keyboard.hide", "keyboard.toggle" -> {
@@ -161,7 +164,11 @@ internal object InteractionActions {
         check(size.x > 1 && size.y > 1)
         fun x(i: Int) = points[i] / 100f * (size.x - 1)
         fun y(i: Int) = points[i] / 100f * (size.y - 1)
-        fun line(x1: Float, y1: Float, x2: Float, y2: Float) = Path().apply { moveTo(x1, y1); lineTo(x2, y2) }
+        fun line(x1: Float, y1: Float, x2: Float, y2: Float) =
+            Path().apply {
+                moveTo(x1, y1)
+                lineTo(x2, y2)
+            }
         val strokes = GestureDescription.Builder()
         fun add(path: Path) { strokes.addStroke(GestureDescription.StrokeDescription(path, 0, duration)) }
         when (id) {
@@ -215,24 +222,37 @@ internal object InteractionActions {
                 "input.select_word" -> selectWord(connection, info)
                 "input.key_code", "input.key_event" -> keyPair(value).also { sendKey(connection, it.first, it.second) }
                 "input.cursor" -> {
-                    val combination = when (value) {
-                        "Left" -> "DPAD_LEFT"; "Right" -> "DPAD_RIGHT"; "Up" -> "DPAD_UP"; "Down" -> "DPAD_DOWN"
-                        "Previous word" -> "CTRL+DPAD_LEFT"; "Next word" -> "CTRL+DPAD_RIGHT"
-                        "Line start" -> "MOVE_HOME"; "Line end" -> "MOVE_END"
-                        "Document start" -> "CTRL+MOVE_HOME"; "Document end" -> "CTRL+MOVE_END"
-                        else -> error("Unknown cursor movement")
-                    }
+                    val combination =
+                        when (value) {
+                            "Left" -> "DPAD_LEFT"
+                            "Right" -> "DPAD_RIGHT"
+                            "Up" -> "DPAD_UP"
+                            "Down" -> "DPAD_DOWN"
+                            "Previous word" -> "CTRL+DPAD_LEFT"
+                            "Next word" -> "CTRL+DPAD_RIGHT"
+                            "Line start" -> "MOVE_HOME"
+                            "Line end" -> "MOVE_END"
+                            "Document start" -> "CTRL+MOVE_HOME"
+                            "Document end" -> "CTRL+MOVE_END"
+                            else -> error("Unknown cursor movement")
+                        }
                     val (code, meta) = keyPair(combination)
                     sendKey(connection, code, meta)
                 }
                 "keyboard.ime_action" -> {
-                    val requested = when (value) {
-                        "Current editor action" -> if (info.actionLabel != null) info.actionId else info.imeOptions and EditorInfo.IME_MASK_ACTION
-                        "Go" -> EditorInfo.IME_ACTION_GO; "Search" -> EditorInfo.IME_ACTION_SEARCH
-                        "Send" -> EditorInfo.IME_ACTION_SEND; "Next" -> EditorInfo.IME_ACTION_NEXT
-                        "Done" -> EditorInfo.IME_ACTION_DONE; "Previous" -> EditorInfo.IME_ACTION_PREVIOUS
-                        else -> error("Unknown editor action")
-                    }
+                    val requested =
+                        when (value) {
+                            "Current editor action" ->
+                                if (info.actionLabel != null) info.actionId
+                                else info.imeOptions and EditorInfo.IME_MASK_ACTION
+                            "Go" -> EditorInfo.IME_ACTION_GO
+                            "Search" -> EditorInfo.IME_ACTION_SEARCH
+                            "Send" -> EditorInfo.IME_ACTION_SEND
+                            "Next" -> EditorInfo.IME_ACTION_NEXT
+                            "Done" -> EditorInfo.IME_ACTION_DONE
+                            "Previous" -> EditorInfo.IME_ACTION_PREVIOUS
+                            else -> error("Unknown editor action")
+                        }
                     check(requested != EditorInfo.IME_ACTION_NONE && requested != EditorInfo.IME_ACTION_UNSPECIFIED) { "The editor did not advertise an action" }
                     connection.performEditorAction(requested)
                 }
