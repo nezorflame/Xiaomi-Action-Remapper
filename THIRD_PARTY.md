@@ -1,6 +1,6 @@
 # License and third-party material
 
-Xiaomi AI Button Remapper source is licensed under the GNU General Public License, version 3. See [LICENSE](LICENSE). The same repository contains the corresponding Kotlin source, wrapper and build instructions for its Actions artifacts.
+Xiaomi Action Remapper source is licensed under the GNU General Public License, version 3. See [LICENSE](LICENSE). The same repository contains the corresponding Kotlin source, wrapper and build instructions for its Actions artifacts.
 
 | Component | Use and terms |
 | --- | --- |

@@ -143,9 +143,14 @@ object RemapperRuntime {
         if (!status.value.shizukuRunning || status.value.shizukuPermissionPending) return
         runCatching {
             when {
-                Shizuku.getVersion() < 13 -> change { it.copy(diagnostics = "Update Shizuku to version 13 or later.") }
+                Shizuku.getVersion() < 13 ->
+                    change { it.copy(diagnostics = "Update Shizuku to version 13 or later.") }
                 Shizuku.shouldShowRequestPermissionRationale() ->
-                    change { it.copy(diagnostics = "Open Authorized applications in Shizuku and allow Xiaomi AI Button Remapper.") }
+                    change {
+                        it.copy(
+                            diagnostics =
+                                "Open Authorized applications in Shizuku and allow Xiaomi Action Remapper.")
+                    }
                 else -> {
                     AppLog.add(LogArea.SHIZUKU, "Requesting authorization")
                     change { it.copy(shizukuPermissionPending = true) }
@@ -158,8 +163,18 @@ object RemapperRuntime {
     }
 
     fun openAccessibility(context: Context) {
-        runCatching { context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-            .onFailure { change { it.copy(lastAction = "Open Android Settings → Accessibility → Xiaomi AI Button Remapper.") } }
+        runCatching {
+            context.startActivity(
+                Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        }
+            .onFailure {
+                change {
+                    it.copy(
+                        lastAction =
+                            "Open Android Settings → Accessibility → Xiaomi Action Remapper.")
+                }
+            }
     }
 
     private fun settings(context: Context) =

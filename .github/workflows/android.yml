@@ -179,11 +179,11 @@ jobs:
         env:
           ANDROID_RELEASE_KEYSTORE: ${{ secrets.ANDROID_RELEASE_KEYSTORE }}
           ANDROID_RELEASE_PASSWORD: ${{ secrets.ANDROID_RELEASE_PASSWORD }}
-        run: bash .github/scripts/sign-apk.sh "$RUNNER_TEMP/apk/app-release-unsigned.apk" "$RUNNER_TEMP/Xiaomi-AI-Button-Remapper.apk"
+        run: bash .github/scripts/sign-apk.sh "$RUNNER_TEMP/apk/app-release-unsigned.apk" "$RUNNER_TEMP/Xiaomi-Action-Remapper.apk"
       - uses: actions/upload-artifact@v4
         with:
-          name: Xiaomi-AI-Button-Remapper
-          path: ${{ runner.temp }}/Xiaomi-AI-Button-Remapper.apk
+          name: Xiaomi-Action-Remapper
+          path: ${{ runner.temp }}/Xiaomi-Action-Remapper.apk
           if-no-files-found: error
 
   publish:
@@ -199,9 +199,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: Xiaomi-AI-Button-Remapper
+          name: Xiaomi-Action-Remapper
           path: ${{ runner.temp }}/apk
       - name: Publish APK to GitHub Releases
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash .github/scripts/publish-apk.sh "$RUNNER_TEMP/apk/Xiaomi-AI-Button-Remapper.apk"
+        run: bash .github/scripts/publish-apk.sh "$RUNNER_TEMP/apk/Xiaomi-Action-Remapper.apk"

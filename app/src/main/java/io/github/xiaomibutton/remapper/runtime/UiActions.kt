@@ -40,7 +40,10 @@ internal object UiActions {
 
     private fun ready(): ButtonAccessibilityService {
         check(RemapperRuntime.status.value.uiActionsEnabled) { "Enable UI interactions in the remapper settings" }
-        val service = checkNotNull(ButtonAccessibilityService.connected) { "Enable Xiaomi AI Button Remapper in Android Accessibility settings" }
+        val service =
+            checkNotNull(ButtonAccessibilityService.connected) {
+                "Enable Xiaomi Action Remapper in Android Accessibility settings"
+            }
         check(service.canInspectWindow) { "Turn the remapper accessibility service off and back on to update its permissions" }
         val keyguard = service.getSystemService(KeyguardManager::class.java)
         check(keyguard != null && !keyguard.isKeyguardLocked && !keyguard.isDeviceLocked &&

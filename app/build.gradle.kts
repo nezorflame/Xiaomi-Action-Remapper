@@ -12,6 +12,7 @@ val collectLicenseAssets by tasks.registering(Sync::class) {
     from(rootProject.file("THIRD_PARTY.md"))
     from(rootProject.file("third-party")) { into("third-party") }
 }
+
 android {
     namespace = "io.github.xiaomibutton.remapper"
     compileSdk = 37
@@ -22,7 +23,7 @@ android {
         minSdk = 30
         targetSdk = 37
         versionCode = 2 + releaseBuildNumber.get()
-        versionName = "0.2.${releaseBuildNumber.get()}"
+        versionName = "0.3.${releaseBuildNumber.get()}"
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
         externalNativeBuild {
             cmake { arguments += "-DANDROID_STL=c++_static" }
@@ -46,6 +47,7 @@ android {
     // Shizuku's app_process UserService loads our JNI library from nativeLibraryDir.
     packaging { jniLibs.useLegacyPackaging = true }
 }
+
 tasks.named("preBuild") { dependsOn(collectLicenseAssets) }
 
 dependencies {

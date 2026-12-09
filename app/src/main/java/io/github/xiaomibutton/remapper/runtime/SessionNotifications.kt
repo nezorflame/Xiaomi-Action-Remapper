@@ -23,13 +23,16 @@ internal class SessionNotifications(private val context: Context) {
         val stopAction = PendingIntent.getBroadcast(context, 2, stop, FLAGS)
         return Notification.Builder(context, SESSION)
             .setSmallIcon(android.R.drawable.ic_menu_preferences)
-            .setContentTitle("Xiaomi AI Button Remapper")
+            .setContentTitle("Xiaomi Action Remapper")
             .setContentText(detail)
             .setContentIntent(openApp())
             .setOnlyAlertOnce(true)
             .setShowWhen(false)
             .setOngoing(true)
-            .addAction(Notification.Action.Builder(null, if (testing) "Stop test" else "Stop now", stopAction).build())
+            .addAction(
+                Notification.Action.Builder(
+                        null, if (testing) "Stop test" else "Stop now", stopAction)
+                    .build())
             .build()
     }
 
